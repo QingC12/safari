@@ -29,8 +29,8 @@ jobs:
           test "$(dpkg-deb -f "$deb" Version)" = "1.0.1"
           mkdir -p "$RUNNER_TEMP/controltab-check"
           dpkg-deb -x "$deb" "$RUNNER_TEMP/controltab-check"
-          dylib=$(rg --files "$RUNNER_TEMP/controltab-check" | rg '/ControlTab\.dylib$')
-          test -n "$dylib"
+          dylib="$RUNNER_TEMP/controltab-check/Library/MobileSubstrate/DynamicLibraries/ControlTab.dylib"
+          test -f "$dylib"
           test "$(lipo -archs "$dylib")" = "arm64e"
           cp "$deb" "$RUNNER_TEMP/ControlTab-1.0.1-arm64e.deb"
       - uses: actions/upload-artifact@v4
