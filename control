@@ -1,0 +1,9 @@
+Package: com.lclrc.controltab
+Name: ControlTab - Safari Tab Controls
+Version: 1.0.1
+Architecture: iphoneos-arm64e
+Section: Tweaks
+Maintainer: QingC12
+Author: QingC12
+Depends: mobilesubstrate (>= 0.9.5000)
+Description: Safari toolbar tab controls for Dopamine Roothide. Tap the trash button to close the current tab; long press to open a new tab and focus the address bar.
