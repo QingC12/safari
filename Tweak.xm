@@ -4,13 +4,16 @@
 
 @interface TabController : NSObject
 - (void)_newTabFromTabViewButton;
-- (void)createNewTab;
 - (void)closeTab;
 @end
 
 @interface BrowserController : UIViewController
 - (TabController *)tabController;
+- (void)createNewTab;
 - (void)navigationBarURLWasTapped:(id)sender completionHandler:(id)completionHandler;
+@end
+
+@interface BrowserToolbar : UIToolbar
 @end
 
 static BrowserController *CTBrowserControllerForToolbar(UIResponder *responder) {
