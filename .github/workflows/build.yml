@@ -15,6 +15,8 @@ jobs:
       - name: Install build tools
         run: brew install dpkg ldid
       - name: Install roothide Theos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash -c "$(curl -fsSL https://raw.githubusercontent.com/roothide/theos/master/bin/install-theos)"
       - name: Build and verify Debian package
         shell: bash
